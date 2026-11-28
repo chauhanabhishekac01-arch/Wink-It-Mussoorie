@@ -459,6 +459,11 @@ startAutoPlay();
                         { id: 3019, name: "Britannia Marigold",                                             image: "bimari.jpg",            cat: "biscuits",                 subcat: "Britannia",                  selectedVariant: "L",           variants: { "L":        { price: 40, count: 0, unit: "208g" } } },
                         { id: 60016, name: "Orion Snow Dazzle pie Blueberry Flavour 2 Packs",            image: "orions.jpg",        cat: "biscuits",       subcat: "All",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 60, count: 0, unit: "2pc" } } },
                         { id: 3029, name: "Malkist Cheese Crunchy layered Cracker Biscuits 8 Pc",            image: "malk.jpg",        cat: "biscuits",       subcat: "All",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 45, count: 0, unit: "144g" } } },
+
+                        { id: 3030, name: "Unibic Fruit n Nut Cookies",                                            image: "unibic.jpg",        cat: "biscuits",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 220, count: 0, unit: "450g" } } },
+                        { id: 3031, name: "Britannia Little Heart Biscuits",                                            image: "littleh.jpg",        cat: "biscuits",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 30, count: 0, unit: "79g" } } },
+                        { id: 3032, name: "Treat Rich Creme Orange Wafers",                                            image: "treato.jpg",        cat: "biscuits",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 50, count: 0, unit: "55g" } } },
+                        { id: 3033, name: "Britannia Fudge It Choco Brownies",                                            image: "fudgeit.jpg",        cat: "biscuits",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 130, count: 0, unit: "3pc" } } },
                 
 
 /*Kurkure*/             { id: 4001, name: "Kurkure Chutney",                                                image: "skurkurec.jpg",         cat: "snacks",                   subcat: "Kurkure",                    selectedVariant: "L",           variants: { "L":        { price: 25, count: 0, unit: "75g" } } },
@@ -487,6 +492,9 @@ startAutoPlay();
                         { id: 4033, name: "Crax Biggies Swiss Cheese",                                       image: "craxbiggies.jpg",            cat: "snacks",                   subcat: "Crax",                       selectedVariant: "L",           variants: { "L":        { price: 60, count: 0, unit: "65g" } } },
 
                         { id: 4034, name: "Cheetos Puffs",                                       image: "cheetos.jpg",            cat: "snacks",                   subcat: "All",                       selectedVariant: "L",           variants: { "L":        { price: 134, count: 0, unit: "135g" } } },
+
+                        { id: 4035, name: "Crax Cheese Balls",                                            image: "craxcb.jpg",        cat: "snacks",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 60, count: 0, unit: "65g" } } },
+                        { id: 4036, name: "Haldiram Whoopies Cheese Balls",                                            image: "whoppis.jpg",        cat: "snacks",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 50, count: 0, unit: "85g" } } },
 
                         
 /*Pingles */            { id: 60015, name: "Pringles Combo - Red Hot Chilli + Pizza + Sour cream n Onion Flavours - 102gm X 3pc",            image: "ipringels.jpg",        cat: "snacks",       subcat: "All",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 330, count: 0, unit: "3pc" } } },
