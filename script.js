@@ -221,10 +221,10 @@ startAutoPlay();
     ];
     const collections = [
         /*{ id: "diwali", name: "Diwali Special",                         previews: ["diwalis.jpg"] },*/
-        
+        { id: "wise", name: "Winter Season",                         previews: ["wise.jpg"] },
+        { id: "mah", name: "Make At Home",                         previews: ["mah.jpg"] },  
       
-        { id: "gng", name: "Games and Gym",                         previews: ["gng.jpg"] },
-        { id: "dp", name: "Discounted Items",                        previews: ["dp.jpg"] },
+        /*{ id: "dp", name: "Discounted Items",                        previews: ["dp.jpg"] },*/
         { id: "la", name: "Latest Arrivals",                        previews: ["la.jpg"] },
         
         { id: "bakery", name: "Cake Shop",                          previews: ["bakery.jpg"] },
@@ -281,6 +281,18 @@ startAutoPlay();
                         { id: 700010,   name: "Happy Diwali",                                                image: ".jpg",            cat: "diwali",               subcat: "Sweets",                   selectedVariant: "L",          variants: { "L":        { price: 60, count: 0, unit: "1pc" } } },
                         { id: 700011,   name: "Lakshmi Charan",                                                image: "dlc.jpg",            cat: "diwali",               subcat: "Decor",                   selectedVariant: "L",          variants: { "L":        { price: 20, count: 0, unit: "1pc" } } },
                         { id: 700012,   name: "Diya ",                                                image: "ddiyas.jpg",            cat: "diwali",               subcat: "Decor",                   selectedVariant: "L",          variants: { "L":        { price: 5, count: 0, unit: "1pc" } } },*/
+
+                        { id: 80001, name: "Nivea Body Lotion Cocoa Nourish", image: "nblcn.jpg", cat: "wise", subcat: "Skin", selectedVariant: "Qty", variants: { "Qty": {price: 330, count: 0, unit: "200ml" } } },
+                        { id: 80002, name: "Nivea Body Lotion Shea Smooth", image: "nblss.jpg", cat: "wise", subcat: "Skin", selectedVariant: "Qty", variants: { "Qty": {price: 330, count: 0, unit: "200ml" } } },
+                        { id: 80003, name: "Prestige Stainless Steel Electric Kettle", image: "pssek.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 1495, count: 0, unit: "1.5 L" } } },
+                        { id: 80004, name: "Velvet Electric Heating Pad", image: "vehp.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 599, count: 0, unit: "1L" } } },
+                        { id: 80005, name: "Non Electric Water Bag", image: "newb.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 499, count: 0, unit: "2L" } } },
+                        { id: 80006, name: "Havells Radial Inlet Hair Dryer", image: "heihd.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 1295, count: 0, unit: "1" } } },
+                        { id: 80007, name: "Orient Electric Quartz Room Heater", image: "oeqrh.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 3090, count: 0, unit: "1" } } },
+                        { id: 80008, name: "Haribo Chamallows Marshmallow", image: "hach.jpg", cat: "wise", subcat: "Snack", selectedVariant: "Qty", variants: { "Qty": {price: 240, count: 0, unit: "140gm" } } },
+
+                        { id: 80009, name: "Pancake Mix", image: "pami.jpg", cat: "mah", subcat: "Pan Cake", selectedVariant: "Qty", variants: { "Qty": {price: 350, count: 0, unit: "500gm" } } },
+                        { id: 80010, name: "Abbies Classic Pancake Syrup", image: "acps.jpg", cat: "mah", subcat: "Pan Cake", selectedVariant: "Qty", variants: { "Qty": {price: 575, count: 0, unit: "1" } } },
       
 /*Drink*/                /*{ id: 60001,   name: "Britannia Strawberry Flavour Wafers",                                                image: "btsf.jpg",            cat: "la",               subcat: "Wafer",                   selectedVariant: "L",          variants: { "L":        { price: 50, count: 0, unit: "55gm" } } },*/
                         /*{ id: 60002,   name: "Dove Daily Shine Shampoo",                                                image: "doves.jpg",            cat: "la",               subcat: "Shampoo",                   selectedVariant: "L",          variants: { "L":        { price: 172, count: 0, unit: "180ml" } } },*/
@@ -319,6 +331,8 @@ startAutoPlay();
                          { id: 6032,  name: "Real Fruit Power Cranberry Juice",                                   image: "realcr.jpg",            cat: "la",               subcat: "Juice",                       selectedVariant: "L",          variants: { "L":        { price: 140, count: 0, unit: "1L" } } },
                          { id: 6033,  name: "Real Fruit Power Grape Juice",                                   image: "realg.jpg",            cat: "la",               subcat: "Juice",                       selectedVariant: "L",          variants: { "L":        { price: 130, count: 0, unit: "1L" } } },
                           { id: 6034,  name: "Limca",                                   image: "limca.jpg",            cat: "la",               subcat: "Juice",                       selectedVariant: "L",          variants: { "L":        { price: 99, count: 0, unit: "1L" } } },
+
+                          { id: 6035, name: "Haribo Chamallows Marshmallow", image: "hach.jpg", cat: "la", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 240, count: 0, unit: "140gm" } } },
                           
 
       
@@ -1014,13 +1028,13 @@ startAutoPlay();
 
                             
 
-                            { id: 30001,   name: "Tambola 48 Reusable punch cards",                                       image: "gngt.jpg",            cat: "gng",                     subcat: "Games",     selectedVariant: "Qty",           variants: { "Qty":      { price: 440, count: 0, unit: "1" } } },                                                                                                                                                                                                                                                 
+                            { id: 30001,   name: "Tambola 48 Reusable punch cards",                                       image: "gngt.jpg",            cat: "other",                     subcat: "Games",     selectedVariant: "Qty",           variants: { "Qty":      { price: 440, count: 0, unit: "1" } } },                                                                                                                                                                                                                                                 
                             
-                            { id: 30000,   name: "Uno Cards",                                       image: "uno.jpg",            cat: "gng",                     subcat: "Card Games",     selectedVariant: "Qty",           variants: { "Qty":      { price: 149, count: 0, unit: "1" } } },                                                                                                                                                                                                                                                 
+                            
 
-                            { id: 6003, name: "Comfort After Wash Fabric Conditioner -Morning Fresh<s style='text-decoration: line-through;'>MRP: Rs 245</s>",         image: "clcomfortmf.jpg",       cat: "dp",       subcat: "Detergent",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 229, count: 0, unit: "860ml" } } },
-                            { id: 30002,   name: "Hand Gripper Unisex Adjustable <s style='text-decoration: line-through;'>MRP: Rs 599</s>",                                       image: "gym.jpg",            cat: "dp",                     subcat: "Games",     selectedVariant: "Qty",           variants: { "Qty":      { price: 250, count: 0, unit: "1" } } },                                                                                                                                                                                                                                                 
-                            { id: 30003,   name: "Nivea Waterlily Shower Gel <s style='text-decoration: line-through;'>MRP: Rs 330</s>",                                       image: "pcbodywash.jpg",            cat: "dp",                     subcat: "Body Wash",     selectedVariant: "Qty",           variants: { "Qty":      { price: 300, count: 0, unit: "250ml" } } },                                                                                                                                                                                                                                                 
+                            { id: 6003, name: "Comfort After Wash Fabric Conditioner -Morning Fresh<s style='text-decoration: line-through;'>MRP: Rs 245</s>",         image: "clcomfortmf.jpg",       cat: "cleaningessentials",       subcat: "Detergent",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 229, count: 0, unit: "860ml" } } },
+                            { id: 30002,   name: "Hand Gripper Unisex Adjustable <s style='text-decoration: line-through;'>MRP: Rs 599</s>",                                       image: "gym.jpg",            cat: "other",                     subcat: "Games",     selectedVariant: "Qty",           variants: { "Qty":      { price: 250, count: 0, unit: "1" } } },                                                                                                                                                                                                                                                 
+                            
                             
                             
 
@@ -2031,7 +2045,9 @@ whatsappBtn.addEventListener('click', () => {
     let itemsForSheet = ""; 
 
     const categoryNames = {
-        "diwali": "Diwali Special",
+      "wise": "Winter Season",
+      "mah": "Make At Home",  
+      "diwali": "Diwali Special",
         "gng": "Games and Gym",
         "dp": "Discounted Items",
         "bakery": "Cake Shop",
