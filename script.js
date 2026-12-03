@@ -309,7 +309,7 @@ startAutoPlay();
                         { id: 60027, name: "Unibic Fruit n Nut Cookies",                                            image: "unibic.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 220, count: 0, unit: "450g" } } },
                         { id: 60028, name: "Britannia Little Heart Biscuits",                                            image: "littleh.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 30, count: 0, unit: "79g" } } },
                         { id: 60029, name: "Treat Rich Creme Orange Wafers",                                            image: "treato.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 50, count: 0, unit: "55g" } } },
-                        { id: 60030, name: "Britannia Fudge It Choco Brownies",                                            image: "fudgeit.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 130, count: 0, unit: "3pc" } } },
+                        { id: 60030, name: "Britannia Fudge It Choco Brownies",                                            image: "fudgeit.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 120, count: 0, unit: "3pc" } } },
       
                         /*{ id: 60006, name: "Pintola Brown Rice Cake Unsalted",                                                        image: "pintolaus.jpg",          cat: "la",                 subcat: "Rice Cake",                      selectedVariant: "L",           variants: { "L":        { price: 160, count: 0, unit: "130g" } } },*/
                         /*{ id: 60007, name: "Rice Cake Whole Grain Brown",                                                        image: "ricecake.jpg",          cat: "la",                 subcat: "Rice Cake",                      selectedVariant: "L",           variants: { "L":        { price: 190, count: 0, unit: "150g" } } },*/
@@ -325,7 +325,7 @@ startAutoPlay();
                         { id: 60012, name: "Local Ankle Socks - White",                image: "socksw.jpg",           cat: "la",       subcat: "Socks",          selectedVariant: "Qty",          variants: { "Qty":      { price: 49, count: 0, unit: "1" } } },
                         { id: 60013, name: "Local Ankle Socks - Grey",                image: "socksg.jpg",           cat: "la",       subcat: "Socks",          selectedVariant: "Qty",          variants: { "Qty":      { price: 49, count: 0, unit: "1" } } },
 
-                        { id: 6030, name: "Malkist Cheese Crunchy layered Cracker Biscuits 8 Pc",            image: "malk.jpg",        cat: "la",       subcat: "All",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 45, count: 0, unit: "144g" } } },
+                        
 
                         { id: 6031,  name: "Real Fruit Power Pomegranate Juice",                                   image: "realpo.jpg",            cat: "la",               subcat: "Juice",                       selectedVariant: "L",          variants: { "L":        { price: 125, count: 0, unit: "1L" } } },
                          { id: 6032,  name: "Real Fruit Power Cranberry Juice",                                   image: "realcr.jpg",            cat: "la",               subcat: "Juice",                       selectedVariant: "L",          variants: { "L":        { price: 140, count: 0, unit: "1L" } } },
@@ -333,6 +333,7 @@ startAutoPlay();
                           { id: 6034,  name: "Limca",                                   image: "limca.jpg",            cat: "la",               subcat: "Juice",                       selectedVariant: "L",          variants: { "L":        { price: 99, count: 0, unit: "1L" } } },
 
                           { id: 6035, name: "Haribo Chamallows Marshmallow", image: "hach.jpg", cat: "la", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 240, count: 0, unit: "140gm" } } },
+                          { id: 60020, name: "Cadbury Hot Chocolate powder mix", image: "chcpm.jpg", cat: "la", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 289, count: 0, unit: "200g" } } },
                           
 
       
@@ -685,6 +686,8 @@ startAutoPlay();
                         { id: 8048, name: "Dabur - Honey",                                                 image: "rhoney.jpg",           cat: "dbm",                      subcat: "Honey",                     selectedVariant: "Qty",          variants: { "Qty":     { price: 125, count: 0, unit: "250g" } } },
                         { id: 8049, name: "Bournvita",                                                 image: "bournvita.jpg",           cat: "dbm",                      subcat: "Honey",                     selectedVariant: "Qty",          variants: { "Qty":     { price: 263, count: 0, unit: "500g" } } },
                         { id: 8050, name: "Tata Tea Gold",                                                 image: "tatatea.jpg",           cat: "dbm",                      subcat: "Honey",                     selectedVariant: "Qty",          variants: { "Qty":     { price: 180, count: 0, unit: "250g" } } },
+                        { id: 8053, name: "Nescafe Classic Coffee", image: "ncc.jpg", cat: "dbm", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 235, count: 0, unit: "45gm" } } },
+                        { id: 8054, name: "Cadbury Hot Chocolate powder mix", image: "chcpm.jpg", cat: "dbm", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 289, count: 0, unit: "200g" } } },
 
                                    
 /*Noodles*/                { id: 9001, name: "Maggie",                                                      image: "ifmaggie.jpg",           cat: "instant",                  subcat: "Noodles",                   selectedVariant: "Qty",          variants: { "Qty":     { price: 10, count: 0, unit: "52g" } } },
@@ -933,7 +936,7 @@ startAutoPlay();
                             { id: 1333,   name: "Green Pumpkin Part",                                      image: "vfgpump.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 60, count: 0, unit: "1kg" } } },             
                             { id: 1334,   name: "Lemons",                                      image: "vflemon.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 50, count: 0, unit: "5pc" } } },             
                             
-                            { id: 1339,   name: "Persimmon-Astringent approx 250gm piece",                                      image: "persimon.jpg",            cat: "fresh",                     subcat: "All",   selectedVariant: "Qty",           variants: { "Qty":      { price: 80, count: 0, unit: "1pc" } } },             
+                            { id: 1339,   name: "Corn cob / Bhutta",                                      image: "bhutta.jpg",            cat: "fresh",                     subcat: "All",   selectedVariant: "Qty",           variants: { "Qty":      { price: 70, count: 0, unit: "1pc" } } },             
                           
                             { id: 1326,   name: "Apple",                                      image: "vfapple.jpg",            cat: "fresh",                     subcat: "Fruits",   selectedVariant: "Qty",           variants: { "Qty":      { price: 130, count: 0, unit: "500g" }, "Qty.":        { price: 250, count: 0, unit: "1kg" } } },             
                             { id: 1327,   name: "Banana",                                      image: "vfbanana.jpg",            cat: "fresh",                     subcat: "Fruits",   selectedVariant: "Qty",           variants: { "Qty":      { price: 40, count: 0, unit: "6pc" }, "Qty.":        { price: 80, count: 0, unit: "1dzn" } } },             
