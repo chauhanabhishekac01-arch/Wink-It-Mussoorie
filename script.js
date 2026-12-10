@@ -1571,8 +1571,8 @@ if (sliderTitle) {
         } else {
             if (currentDistance <= 1) kmCharges = 30;
             else if (currentDistance <= 2) kmCharges = 50; 
-            else if (currentDistance <= 3) kmCharges = 80;
-            else if (currentDistance <= 4) kmCharges = 150;
+            else if (currentDistance <= 3) kmCharges = 150;
+            else if (currentDistance <= 4) kmCharges = 250;
             else if (currentDistance <= 5) kmCharges = 200;
             else kmCharges = 500; 
         }
