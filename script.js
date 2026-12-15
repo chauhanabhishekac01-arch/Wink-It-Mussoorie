@@ -397,6 +397,9 @@ startAutoPlay();
                         { id: 2041, name: "Amul Super Fruit",                                                   image: "casfruit.jpg",         cat: "chocolates",               subcat: "Amul",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 170, count: 0, unit: "150g" } } },
                         { id: 2042, name: "Amul Sugar Free",                                                   image: "casf.jpg",         cat: "chocolates",               subcat: "Amul",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 180, count: 0, unit: "150g" } } },
 
+                        { id: 600015, name: "Hersheys Special Dark",                                                   image: "hsd.jpg",         cat: "chocolates",               subcat: "All",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 165, count: 0, unit: "90g" } } },
+                        { id: 600016, name: "Cadbury Bournville Orange 50% Dark",                                                   image: "cabo.jpg",         cat: "chocolates",               subcat: "All",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 135, count: 0, unit: "75g" } } },
+
 /*Hershey's*/           
 
 /*Nestle*/              { id: 2015, name: "Nestle Milkybar Creamy Milky Treat",                             image: "cnestlemb.jpg",         cat: "chocolates",               subcat: "Nestle",                      selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 40, count: 0, unit: "47g" } } },
