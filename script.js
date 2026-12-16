@@ -293,6 +293,9 @@ startAutoPlay();
 
                         { id: 80009, name: "Pancake Mix", image: "pami.jpg", cat: "mah", subcat: "Pan Cake", selectedVariant: "Qty", variants: { "Qty": {price: 350, count: 0, unit: "500gm" } } },
                         { id: 80010, name: "Abbies Classic Pancake Syrup", image: "acps.jpg", cat: "mah", subcat: "Pan Cake", selectedVariant: "Qty", variants: { "Qty": {price: 575, count: 0, unit: "1" } } },
+                        { id: 80011, name: "Sweet Bun Pack 3pc", image: "eb.jpg", cat: "mah", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 18, count: 0, unit: "1pkt" } } },
+                        { id: 80012, name: "McCain Veggie Burger Patties", image: "mvbp.jpg", cat: "mah", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 151, count: 0, unit: "360gm" } } },
+                        { id: 80013, name: "McCain Aloo Tikki", image: "mcat.jpg", cat: "mah", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 135, count: 0, unit: "400g" } } },
       
 /*Drink*/                /*{ id: 60001,   name: "Britannia Strawberry Flavour Wafers",                                                image: "btsf.jpg",            cat: "la",               subcat: "Wafer",                   selectedVariant: "L",          variants: { "L":        { price: 50, count: 0, unit: "55gm" } } },*/
                         /*{ id: 60002,   name: "Dove Daily Shine Shampoo",                                                image: "doves.jpg",            cat: "la",               subcat: "Shampoo",                   selectedVariant: "L",          variants: { "L":        { price: 172, count: 0, unit: "180ml" } } },*/
@@ -686,6 +689,7 @@ startAutoPlay();
                         { id: 8050, name: "Tata Tea Gold",                                                 image: "tatatea.jpg",           cat: "dbm",                      subcat: "Honey",                     selectedVariant: "Qty",          variants: { "Qty":     { price: 180, count: 0, unit: "250g" } } },
                         { id: 8053, name: "Nescafe Classic Coffee", image: "ncc.jpg", cat: "dbm", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 235, count: 0, unit: "45gm" } } },
                         { id: 8054, name: "Cadbury Hot Chocolate powder mix", image: "chcpm.jpg", cat: "dbm", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 289, count: 0, unit: "200g" } } },
+                        { id: 8055, name: "Sweet Bun Pack 3pc", image: "eb.jpg", cat: "dbm", subcat: "Bread", selectedVariant: "Qty", variants: { "Qty": {price: 18, count: 0, unit: "1pkt" } } },
 
                                    
 /*Noodles*/                { id: 9001, name: "Maggie",                                                      image: "ifmaggie.jpg",           cat: "instant",                  subcat: "Noodles",                   selectedVariant: "Qty",          variants: { "Qty":     { price: 10, count: 0, unit: "52g" } } },
@@ -698,6 +702,15 @@ startAutoPlay();
                            /*{ id: 9004, name: "Yippee Magic Masala Noodles",                                 image: "iy.jpg",                cat: "instant",                  subcat: "Noodles",                   selectedVariant: "Qty",          variants: { "Qty":     { price: 25, count: 0, unit: "120g" } } },*/
                            { id: 9111, name: "Nissin Mazedar Masala Cup Noodles",                           image: "inn.jpg",               cat: "instant",                  subcat: "Noodles",                   selectedVariant: "Qty",          variants: { "Qty":     { price: 60, count: 0, unit: "70g" } } },
                            /*{ id: 9112, name: "Nissin Vegetable Manchow Cup Noodles",                        image: "innm.jpg",              cat: "instant",                  subcat: "Noodles",                   selectedVariant: "Qty",          variants: { "Qty":     { price: 60, count: 0, unit: "70g" } } },*/
+
+                            { id: 9027, name: "Wai Wai Hot n Spicy Chicken Flavour", image: "wwhnscf.jpg", cat: "instant", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 10, count: 0, unit: "1pc" } } },
+                            { id: 9028, name: "McCain Veggie Burger Patties", image: "mvbp.jpg", cat: "instant", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 151, count: 0, unit: "360gm" } } },
+                            { id: 9029, name: "McCain Aloo Tikki", image: "mcat.jpg", cat: "instant", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 135, count: 0, unit: "400g" } } },
+                            { id: 9030, name: "Buldak Habanero Lime Flavour Ramen", image: "bhlf.jpg", cat: "instant", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 150, count: 0, unit: "1pc" } } },
+                            { id: 9031, name: "Buldak Hot Chicken Flavour Ramen", image: "bhcf.jpg", cat: "instant", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 150, count: 0, unit: "1pc" } } },
+                            { id: 9032, name: "Buldak Carbonara Hot Chicken Flavour Ramen", image: "bchcf.jpg", cat: "instant", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 150, count: 0, unit: "1pc" } } },
+                            { id: 9033, name: "Wai Wai Hot n Spicy Veg Flavour", image: "wwhnsvf.jpg", cat: "instant", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 10, count: 0, unit: "1pc" } } },
+                            { id: 9034, name: "Buldak Cheese Hot Chicken Flavour Ramen", image: "bchcfr.jpg", cat: "instant", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 150, count: 0, unit: "1pc" } } },
 
 /*Knorr*/                  { id: 9005, name: "Knorr Hot and Sour Soup",                                     image: "ikhnsv.jpg",            cat: "instant",                  subcat: "Soup",                      selectedVariant: "Qty",          variants: { "Qty":     { price: 10, count: 0, unit: "11g" } } },
                            { id: 9006, name: "Knorr Sweet Corn Vegetable Soup",                             image: "iksc.jpg",              cat: "instant",                  subcat: "Soup",                      selectedVariant: "Qty",          variants: { "Qty":     { price: 10, count: 0, unit: "11g" } } },
