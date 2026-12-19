@@ -71,6 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const serviceDots = document.querySelectorAll('.dota');
     const woodstockCheckbox = document.getElementById('woodstock-student');
     const itmCheckbox = document.getElementById('itm-student');
+    const srCheckbox = document.getElementById('sr-student');
+    const ltCheckbox = document.getElementById('lt-student');
     const locationBtn = document.getElementById('location-btn');
     // --- WINK IT CONFIGUadc ---
     // These coordinates are set to the heart of Mussoorie (approx Kulri/Mall Rd area)
@@ -149,6 +151,8 @@ woodstockCheckbox.addEventListener('change', () => {
     if (woodstockCheckbox.checked) {
         // Uncheck the other checkbox
         itmCheckbox.checked = false;
+        srCheckbox.checked = false;
+        ltCheckbox.checked = false;
 
         // Disable and style the button
         locationBtn.disabled = true;
@@ -176,6 +180,8 @@ itmCheckbox.addEventListener('change', () => {
     if (itmCheckbox.checked) {
         // Uncheck the other checkbox
         woodstockCheckbox.checked = false;
+        srCheckbox.checked = false;
+        ltCheckbox.checked = false;
 
         // Disable and style the button
         locationBtn.disabled = true;
@@ -197,6 +203,65 @@ itmCheckbox.addEventListener('change', () => {
     updateSidebar();
 });
 
+srCheckbox.addEventListener('change', () => {
+    const display = document.getElementById('location-display');
+    
+    if (srCheckbox.checked) {
+        // Uncheck the other checkbox
+        woodstockCheckbox.checked = false;
+        itmCheckbox.checked = false;
+        ltCheckbox.checked = false;
+
+
+        // Disable and style the button
+        locationBtn.disabled = true;
+        locationBtn.classList.add('disabled-grey'); 
+        
+        locationTagged = true;
+        firstLocationWord = "sr";
+        custAddressInput.value = "Sterling Holidays, Mussoorie, 248179";
+        display.innerText = "✅ Sterling Resort Applied";
+    } else {
+        // Re-enable the button
+        locationBtn.disabled = false;
+        locationBtn.classList.remove('disabled-grey');
+        
+        locationTagged = false;
+        custAddressInput.value = "";
+        display.innerText = "";
+    }
+    updateSidebar();
+});
+
+ltCheckbox.addEventListener('change', () => {
+    const display = document.getElementById('location-display');
+    
+    if (srCheckbox.checked) {
+        // Uncheck the other checkbox
+        woodstockCheckbox.checked = false;
+        itmCheckbox.checked = false;
+        srCheckbox.checked = false;
+
+
+        // Disable and style the button
+        locationBtn.disabled = true;
+        locationBtn.classList.add('disabled-grey'); 
+        
+        locationTagged = true;
+        firstLocationWord = "sr";
+        custAddressInput.value = "Lemon Tree Resort, Mussoorie, 248179";
+        display.innerText = "✅ Lemon Tree Applied";
+    } else {
+        // Re-enable the button
+        locationBtn.disabled = false;
+        locationBtn.classList.remove('disabled-grey');
+        
+        locationTagged = false;
+        custAddressInput.value = "";
+        display.innerText = "";
+    }
+    updateSidebar();
+});
 // If the user swipes/drags, stop auto-scroll
 slider.addEventListener('touchstart', stopAutoPlay);
 slider.addEventListener('mousedown', stopAutoPlay);
@@ -222,9 +287,10 @@ startAutoPlay();
     const collections = [
         /*{ id: "diwali", name: "Diwali Special",                         previews: ["diwalis.jpg"] },*/
         { id: "wise", name: "Winter Season",                         previews: ["wise.jpg"] },
-        { id: "mah", name: "Make At Home",                         previews: ["mah.jpg"] },  
+        { id: "mah", name: "Make At Home",                         previews: ["mah.jpg"] },
       
-        /*{ id: "dp", name: "Discounted Items",                        previews: ["dp.jpg"] },*/
+        
+        
         { id: "la", name: "Latest Arrivals",                        previews: ["la.jpg"] },
         
         { id: "bakery", name: "Cake Shop",                          previews: ["bakery.jpg"] },
@@ -284,11 +350,11 @@ startAutoPlay();
 
                         { id: 80001, name: "Nivea Body Lotion Cocoa Nourish", image: "nblcn.jpg", cat: "wise", subcat: "Skin", selectedVariant: "Qty", variants: { "Qty": {price: 330, count: 0, unit: "200ml" } } },
                         { id: 80002, name: "Nivea Body Lotion Shea Smooth", image: "nblss.jpg", cat: "wise", subcat: "Skin", selectedVariant: "Qty", variants: { "Qty": {price: 330, count: 0, unit: "200ml" } } },
-                        { id: 80003, name: "Prestige Stainless Steel Electric Kettle <s style='text-decoration: line-through;'>MRP: Rs 1495</s>", image: "pssek.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 1000, count: 0, unit: "1.5 L" } } },
-                        { id: 80004, name: "Velvet Electric Heating Pad <s style='text-decoration: line-through;'>MRP: Rs 500</s>", image: "vehp.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 300, count: 0, unit: "1L" } } },
-                        { id: 80005, name: "Non Electric Water Bag <s style='text-decoration: line-through;'>MRP: Rs 500</s>", image: "newb.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 300, count: 0, unit: "2L" } } },
-                        { id: 80006, name: "Havells Radial Inlet Hair Dryer <s style='text-decoration: line-through;'>MRP: Rs 1295</s>", image: "heihd.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 800, count: 0, unit: "1" } } },
-                        { id: 80007, name: "Orient Electric Quartz Room Heater <s style='text-decoration: line-through;'>MRP: Rs 3090</s>", image: "oeqrh.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 1800, count: 0, unit: "1" } } },
+                        { id: 80003, name: "Prestige Stainless Steel Electric Kettle", image: "pssek.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 1495, count: 0, unit: "1.5 L" } } },
+                        { id: 80004, name: "Velvet Electric Heating Pad", image: "vehp.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 599, count: 0, unit: "1L" } } },
+                        { id: 80005, name: "Non Electric Water Bag", image: "newb.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 499, count: 0, unit: "2L" } } },
+                        { id: 80006, name: "Havells Radial Inlet Hair Dryer", image: "heihd.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 1295, count: 0, unit: "1" } } },
+                        { id: 80007, name: "Orient Electric Quartz Room Heater", image: "oeqrh.jpg", cat: "wise", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 3090, count: 0, unit: "1" } } },
                         { id: 80008, name: "Haribo Chamallows Marshmallow", image: "hach.jpg", cat: "wise", subcat: "Snack", selectedVariant: "Qty", variants: { "Qty": {price: 240, count: 0, unit: "140gm" } } },
 
                         { id: 80009, name: "Pancake Mix", image: "pami.jpg", cat: "mah", subcat: "Pan Cake", selectedVariant: "Qty", variants: { "Qty": {price: 350, count: 0, unit: "500gm" } } },
@@ -296,42 +362,49 @@ startAutoPlay();
                         { id: 80011, name: "Sweet Bun Pack 3pc", image: "eb.jpg", cat: "mah", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 18, count: 0, unit: "1pkt" } } },
                         { id: 80012, name: "McCain Veggie Burger Patties", image: "mvbp.jpg", cat: "mah", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 151, count: 0, unit: "360gm" } } },
                         { id: 80013, name: "McCain Aloo Tikki", image: "mcat.jpg", cat: "mah", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 135, count: 0, unit: "400g" } } },
+
       
 /*Drink*/                /*{ id: 60001,   name: "Britannia Strawberry Flavour Wafers",                                                image: "btsf.jpg",            cat: "la",               subcat: "Wafer",                   selectedVariant: "L",          variants: { "L":        { price: 50, count: 0, unit: "55gm" } } },*/
                         /*{ id: 60002,   name: "Dove Daily Shine Shampoo",                                                image: "doves.jpg",            cat: "la",               subcat: "Shampoo",                   selectedVariant: "L",          variants: { "L":        { price: 172, count: 0, unit: "180ml" } } },*/
                         { id: 60003, name: "Cheetos Puffs",                                       image: "cheetos.jpg",            cat: "la",                   subcat: "Snack",                       selectedVariant: "L",           variants: { "L":        { price: 134, count: 0, unit: "135g" } } },
                         /*{ id: 60004, name: "Crax Biggies Swiss Cheese",                                       image: "craxbiggies.jpg",            cat: "la",                   subcat: "Snack",                       selectedVariant: "L",           variants: { "L":        { price: 60, count: 0, unit: "65g" } } },*/
-                        { id: 60005, name: "Treat Croissant Dubai Kunafa",                                            image: "croissantk.jpg",        cat: "la",                 subcat: "Wafer",                  selectedVariant: "L",           variants: { "L":        { price: 60, count: 0, unit: "45g" } } },
+                        { id: 60005, name: "Treat Croissant Dubai Kunafa",                                            image: "ccroissant.jpg",        cat: "la",                 subcat: "Wafer",                  selectedVariant: "L",           variants: { "L":        { price: 60, count: 0, unit: "45g" } } },
+
+                        
+                        { id: 60027, name: "Unibic Fruit n Nut Cookies",                                            image: "unibic.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 220, count: 0, unit: "450g" } } },
+                        { id: 60028, name: "Britannia Little Heart Biscuits",                                            image: "littleh.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 30, count: 0, unit: "79g" } } },
+                        { id: 60029, name: "Treat Rich Creme Orange Wafers",                                            image: "treato.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 50, count: 0, unit: "55g" } } },
+                        { id: 60030, name: "Britannia Fudge It Choco Brownies",                                            image: "fudgeit.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 130, count: 0, unit: "3pc" } } },
+
+                        { id: 60026, name: "Hersheys Special Dark",                                                   image: "hsd.jpg",         cat: "la",               subcat: "All",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 165, count: 0, unit: "90g" } } },
+                        { id: 60025, name: "Cadbury Bournville Orange 50% Dark",                                                   image: "cabo.jpg",         cat: "la",               subcat: "All",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 135, count: 0, unit: "75g" } } },
 
                         /*{ id: 60017, name: "Dark Fantasy Yumfills Pie 11pc",                                            image: "dfyp.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 180, count: 0, unit: "242g" } } },*/
                         { id: 60018, name: "Hide and Seek Milano Chocolate Chip Biscuits 12pc",                                            image: "hsm.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 120, count: 0, unit: "120g" } } },
                         /*{ id: 60019, name: "Dark Fantasy Choco Fills 20pc",                                            image: "dfcf.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 170, count: 0, unit: "230g" } } },*/
-
-                        { id: 60026, name: "Hersheys Special Dark",                                                   image: "hsd.jpg",         cat: "la",               subcat: "All",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 165, count: 0, unit: "90g" } } },
-                        { id: 60025, name: "Cadbury Bournville Orange 50% Dark",                                                   image: "cabo.jpg",         cat: "la",               subcat: "All",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 135, count: 0, unit: "75g" } } },
       
-                        { id: 60027, name: "Unibic Fruit n Nut Cookies",                                            image: "unibic.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 220, count: 0, unit: "450g" } } },
-                        { id: 60028, name: "Britannia Little Heart Biscuits",                                            image: "littleh.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 30, count: 0, unit: "79g" } } },
-                        { id: 60029, name: "Treat Rich Creme Orange Wafers",                                            image: "treato.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 50, count: 0, unit: "55g" } } },
-                        { id: 60030, name: "Britannia Fudge It Choco Brownies",                                            image: "fudgeit.jpg",        cat: "la",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 120, count: 0, unit: "3pc" } } },
-      
-                        /*{ id: 60006, name: "Pintola Brown Rice Cake Unsalted",                                                        image: "pintolaus.jpg",          cat: "la",                 subcat: "Rice Cake",                      selectedVariant: "L",           variants: { "L":        { price: 160, count: 0, unit: "130g" } } },*/
+                        { id: 60006, name: "Pintola Brown Rice Cake Unsalted",                                                        image: "pintolaus.jpg",          cat: "la",                 subcat: "Rice Cake",                      selectedVariant: "L",           variants: { "L":        { price: 160, count: 0, unit: "130g" } } },
                         /*{ id: 60007, name: "Rice Cake Whole Grain Brown",                                                        image: "ricecake.jpg",          cat: "la",                 subcat: "Rice Cake",                      selectedVariant: "L",           variants: { "L":        { price: 190, count: 0, unit: "150g" } } },*/
                         { id: 60008, name: "Pintola Brown Rice Cake Salted",                                                        image: "pintolas.jpg",          cat: "la",                 subcat: "Rice Cake",                      selectedVariant: "L",           variants: { "L":        { price: 160, count: 0, unit: "130g" } } },
-                        
-                        /*{ id: 60010, name: "Ezee Godrej Liquid Detergent",            image: "ezee.jpg",        cat: "la",       subcat: "Detergent",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 225, count: 0, unit: "900gm" } } },*/
-
-                        { id: 60016, name: "Orion Snow Dazzle pie Blueberry Flavour 2 Packs",            image: "orions.jpg",        cat: "la",       subcat: "Choco Pie",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 60, count: 0, unit: "2pc" } } },
-                        { id: 60015, name: "Pringles Combo - Red Hot Chilli + Pizza + Sour cream n Onion Flavours - 102gm X 3pc",            image: "ipringels.jpg",        cat: "la",       subcat: "Pringles",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 330, count: 0, unit: "3pc" } } },
-
+                        { id: 60009,  name: "Real Fruit Power Apple Juice",                                   image: "dreall.jpg",            cat: "la",               subcat: "Juices",                       selectedVariant: "L",          variants: { "L":        { price: 110, count: 0, unit: "1L" } } },
                         
 
-                        
+                        { id: 60016, name: "Orion Snow Dazzle pie Blueberry Flavour 2 Packs",            image: "orions.jpg",        cat: "la",       subcat: "All",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 60, count: 0, unit: "2pc" } } },
+                        { id: 60015, name: "Pringles Combo - Red Hot Chilli + Pizza + Sour cream n Onion Flavours - 102gm X 3pc",            image: "ipringels.jpg",        cat: "la",       subcat: "All",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 330, count: 0, unit: "3pc" } } },
 
-                        
+                        { id: 60011, name: "Local Ankle Socks - Black",                image: "socksbl.jpg",           cat: "la",       subcat: "Socks",          selectedVariant: "Qty",          variants: { "Qty":      { price: 49, count: 0, unit: "1" } } },
+                        { id: 60014, name: "Local Ankle Socks - Blue",                image: "socksb.jpg",           cat: "la",       subcat: "Socks",          selectedVariant: "Qty",          variants: { "Qty":      { price: 49, count: 0, unit: "1" } } },
+                        { id: 60012, name: "Local Ankle Socks - White",                image: "socksw.jpg",           cat: "la",       subcat: "Socks",          selectedVariant: "Qty",          variants: { "Qty":      { price: 49, count: 0, unit: "1" } } },
+                        { id: 60013, name: "Local Ankle Socks - Grey",                image: "socksg.jpg",           cat: "la",       subcat: "Socks",          selectedVariant: "Qty",          variants: { "Qty":      { price: 49, count: 0, unit: "1" } } },
 
-                          { id: 6035, name: "Haribo Chamallows Marshmallow", image: "hach.jpg", cat: "la", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 240, count: 0, unit: "140gm" } } },
-                          { id: 60020, name: "Cadbury Hot Chocolate powder mix", image: "chcpm.jpg", cat: "la", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 289, count: 0, unit: "200g" } } },
+                        { id: 6030, name: "Malkist Cheese Crunchy layered Cracker Biscuits 8 Pc",            image: "malk.jpg",        cat: "la",       subcat: "All",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 45, count: 0, unit: "144g" } } },
+
+                        { id: 6031,  name: "Real Fruit Power Pomegranate Juice",                                   image: "realpo.jpg",            cat: "la",               subcat: "All",                       selectedVariant: "L",          variants: { "L":        { price: 125, count: 0, unit: "1L" } } },
+                         { id: 6032,  name: "Real Fruit Power Cranberry Juice",                                   image: "realcr.jpg",            cat: "la",               subcat: "All",                       selectedVariant: "L",          variants: { "L":        { price: 140, count: 0, unit: "1L" } } },
+                         { id: 6033,  name: "Real Fruit Power Grape Juice",                                   image: "realg.jpg",            cat: "la",               subcat: "All",                       selectedVariant: "L",          variants: { "L":        { price: 130, count: 0, unit: "1L" } } },
+                        { id: 6034,  name: "Limca",                                   image: "limca.jpg",            cat: "la",               subcat: "All",                       selectedVariant: "L",          variants: { "L":        { price: 99, count: 0, unit: "1L" } } },
+
+                        { id: 6035, name: "Haribo Chamallows Marshmallow", image: "hach.jpg", cat: "la", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 240, count: 0, unit: "140gm" } } },
                           
 
       
@@ -396,12 +469,13 @@ startAutoPlay();
                         { id: 2037, name: "Amul Fruit n Nut",                                               image: "acfn.jpg",              cat: "chocolates",               subcat: "Amul",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 200, count: 0, unit: "150g" } } },
                         { id: 2009, name: "Amul Smooth and Creamy Milk",                                    image: "camulsc.jpg",           cat: "chocolates",               subcat: "Amul",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 180, count: 0, unit: "125g" } } },
                         { id: 2010, name: "Amul Belgian Smooth and Creamy Milk",                            image: "camulbc.jpg",           cat: "chocolates",               subcat: "Amul",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 180, count: 0, unit: "150g" } } },
-                        /*{ id: 2040, name: "Amul Choco Cracker",                                                   image: "cacc.jpg",         cat: "chocolates",               subcat: "Amul",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 170, count: 0, unit: "150g" } } },*/
+                        { id: 2040, name: "Amul Choco Cracker",                                                   image: "cacc.jpg",         cat: "chocolates",               subcat: "Amul",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 170, count: 0, unit: "150g" } } },
                         { id: 2041, name: "Amul Super Fruit",                                                   image: "casfruit.jpg",         cat: "chocolates",               subcat: "Amul",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 170, count: 0, unit: "150g" } } },
                         { id: 2042, name: "Amul Sugar Free",                                                   image: "casf.jpg",         cat: "chocolates",               subcat: "Amul",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 180, count: 0, unit: "150g" } } },
 
                         { id: 600015, name: "Hersheys Special Dark",                                                   image: "hsd.jpg",         cat: "chocolates",               subcat: "All",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 165, count: 0, unit: "90g" } } },
                         { id: 600016, name: "Cadbury Bournville Orange 50% Dark",                                                   image: "cabo.jpg",         cat: "chocolates",               subcat: "All",                        selectedVariant: "Wgt.",       variants: { "Wgt.":     { price: 135, count: 0, unit: "75g" } } },
+
 
 /*Hershey's*/           
 
@@ -414,7 +488,7 @@ startAutoPlay();
                         { id: 2020, name: "Twix Cookie Caramel Filled Bar",                                 image: "ctwix.jpg",             cat: "chocolates",               subcat: "Kids",                       selectedVariant: "Qty.",        variants: { "Qty.":     { price: 100, count: 0, unit: "50g" } } },
                         { id: 2021, name: "Snickers Peanut Nougat and Caramel",                             image: "csnickers.jpg",         cat: "chocolates",               subcat: "Kids",                       selectedVariant: "Wgt.",        variants: { "Wgt.":     { price: 20, count: 0, unit: "20g" } } },
 
-                        { id: 2043, name: "Nutella",                             image: "nutella.jpg",         cat: "chocolates",               subcat: "Kids",                       selectedVariant: "Wgt.",        variants: { "Wgt.":     { price: 429, count: 0, unit: "350g" } } },
+                        { id: 2043, name: "Nutella",                             image: "nutella.jpg",         cat: "chocolates",               subcat: "Kids",                       selectedVariant: "Wgt.",        variants: { "Wgt.":     { price: 239, count: 0, unit: "180g" } } },
                         { id: 2044, name: "Hershey's Syrup",                             image: "chershey.jpg",         cat: "chocolates",               subcat: "Kids",                       selectedVariant: "Wgt.",        variants: { "Wgt.":     { price: 180, count: 0, unit: "99g" } } },
                         { id: 2045, name: "Amul Choco Spread",                             image: "cachocos.jpg",         cat: "chocolates",               subcat: "Kids",                       selectedVariant: "Wgt.",        variants: { "Wgt.":     { price: 120, count: 0, unit: "200g" } } },
 
@@ -452,9 +526,9 @@ startAutoPlay();
                         { id: 3006, name: "Hide and Seek",                                                  image: "bihideandseek.jpg",     cat: "biscuits",                 subcat: "Parle",                      selectedVariant: "L",           variants: { "L":        { price: 30, count: 0, unit: "100g" } } },
                         { id: 3007, name: "Oreo",                                                           image: "bioreo.jpg",            cat: "biscuits",                 subcat: "Parle",                      selectedVariant: "S",           variants: { "S":        { price: 10, count: 0, unit: "42g" } } },  
 
-                        /*{ id: 60017, name: "Dark Fantasy Yumfills Pie 11pc",                                            image: "dfyp.jpg",        cat: "biscuits",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 180, count: 0, unit: "242g" } } },*/
+                        { id: 60017, name: "Dark Fantasy Yumfills Pie 11pc",                                            image: "dfyp.jpg",        cat: "biscuits",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 180, count: 0, unit: "242g" } } },
                         { id: 60018, name: "Hide and Seek Milano Chocolate Chip Biscuits 12pc",                                            image: "hsm.jpg",        cat: "biscuits",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 120, count: 0, unit: "120g" } } },
-                        /*{ id: 60019, name: "Dark Fantasy Choco Fills 20pc",                                            image: "dfcf.jpg",        cat: "biscuits",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 170, count: 0, unit: "230g" } } },*/
+                        { id: 60019, name: "Dark Fantasy Choco Fills 20pc",                                            image: "dfcf.jpg",        cat: "biscuits",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 170, count: 0, unit: "230g" } } },
 
                         { id: 3021, name: "Amul Sugar Free Butter Cookies",                                                  image: "amulbcookiesf.jpg",     cat: "biscuits",                 subcat: "Amul",                      selectedVariant: "L",           variants: { "L":        { price: 105, count: 0, unit: "200g" } } },
                         { id: 3022, name: "Amul Butter Cookies",                                                  image: "amulbcookie.jpg",     cat: "biscuits",                 subcat: "Amul",                      selectedVariant: "L",           variants: { "L":        { price: 85, count: 0, unit: "200g" } } },
@@ -511,6 +585,7 @@ startAutoPlay();
 
                         { id: 4035, name: "Crax Cheese Balls",                                            image: "craxcb.jpg",        cat: "snacks",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 60, count: 0, unit: "65g" } } },
                         { id: 4036, name: "Haldiram Whoopies Cheese Balls",                                            image: "whoppis.jpg",        cat: "snacks",                 subcat: "All",                  selectedVariant: "L",           variants: { "L":        { price: 50, count: 0, unit: "85g" } } },
+                        
 
                         
 /*Pingles */            { id: 60015, name: "Pringles Combo - Red Hot Chilli + Pizza + Sour cream n Onion Flavours - 102gm X 3pc",            image: "ipringels.jpg",        cat: "snacks",       subcat: "All",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 330, count: 0, unit: "3pc" } } },
@@ -518,7 +593,7 @@ startAutoPlay();
                         
 /*Namkeen*/             { id: 4017, name: "Haldirams Punjabi Tadka",                                        image: "spunjabi.jpg",          cat: "snacks",                   subcat: "Haldiram's",                 selectedVariant: "S",           variants: { "S":        { price: 20, count: 0, unit: "75g" }, "L": { price: 55, count: 0, unit: "210g" } } },
                         { id: 4018, name: "Haldirams Bhujia",                                               image: "sbhujia.jpg",           cat: "snacks",                   subcat: "Haldiram's",                 selectedVariant: "S",           variants: { "S":        { price: 20, count: 0, unit: "75g" }, "L": { price: 60, count: 0, unit: "200g" } } },
-                        { id: 4019, name: "Haldirams Salted Peanuts",                                       image: "ssalted.jpg",           cat: "snacks",                   subcat: "Haldiram's",                 selectedVariant: "S",           variants: { "S":        { price: 20, count: 0, unit: "75g" }, "L": { price: 65, count: 0, unit: "200g" } } },
+                        { id: 4019, name: "Haldirams Salted Peanuts",                                       image: "ssalted.jpg",           cat: "snacks",                   subcat: "Haldiram's",                 selectedVariant: "S",           variants: { "S":        { price: 20, count: 0, unit: "75g" }, "L": { price: 60, count: 0, unit: "200g" } } },
                         { id: 4021, name: "Haldirams Moong Dal",                                            image: "shaldirammd.jpg",       cat: "snacks",                   subcat: "Haldiram's",                 selectedVariant: "S",           variants: { "S":        { price: 20, count: 0, unit: "75g" }, "L": { price: 60, count: 0, unit: "200g" } } },
                         
 
@@ -538,7 +613,7 @@ startAutoPlay();
                         { id: 5005, name: "NIVEA Shower Gel Waterlily",                                   image: "pcbodywash.jpg",        cat: "bnb",                      subcat: "Body Wash",                  selectedVariant: "Qty",       variants: { "Qty":    { price: 135, count: 0, unit: "125ml" } } },
                         { id: 5006, name: "Bath Loofah",                                                    image: "pcl.jpg",               cat: "bnb",                      subcat: "Loofah",                     selectedVariant: "Qty",       variants: { "Qty":    { price: 100, count: 0, unit: "1pc" } } },
 
-/*Face*/                { id: 5007, name: "Cetaphil Cleanser",                                                       image: "pccleanser.jpg",        cat: "face",                     subcat: "Cleanser",                   selectedVariant: "Qty",       variants: { "Qty":    { price: 449, count: 0, unit: "118ml" } } },
+/*Face*/                { id: 5007, name: "Cetaphil Cleanser",                                                       image: "pccleanser.jpg",        cat: "face",                     subcat: "Cleanser",                   selectedVariant: "Qty",       variants: { "Qty":    { price: 429, count: 0, unit: "118ml" } } },
                         { id: 5008, name: "Minimilist Vitamin b5 10%",                                      image: "pcmoist.jpg",           cat: "face",                     subcat: "Moisturizer",                selectedVariant: "Qty",       variants: { "Qty":    { price: 350, count: 0, unit: "50g" } } },
                         { id: 5009, name: "Himalaya Lip Balm",                                              image: "pclb.jpg",              cat: "face",                     subcat: "Lips",                       selectedVariant: "Qty",       variants: { "Qty":    { price: 350, count: 0, unit: "50g" } } },
                         { id: 5016, name: "Gillette Presto",                                                image: "chgillet.jpg",          cat: "face",                     subcat: "Grooming.",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 25, count: 0, unit: "1pc." } } },
@@ -562,7 +637,7 @@ startAutoPlay();
 /*cloths*/                { id: 6001, name: "Ariel Power Gel Front Load Liquid Detergent",                  image: "clarielb.jpg",          cat: "cleaningessentials",       subcat: "Detergent",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 179, count: 0, unit: "950ml" } } },
                           { id: 6002, name: "Comfort After Wash Fabric Conditioner -Lily Fresh",            image: "clcomforlf.jpg",        cat: "cleaningessentials",       subcat: "Detergent",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 235, count: 0, unit: "860ml" } } },
 
-                          { id: 6026, name: "Ezee Godrej Liquid Detergent",            image: "ezee.jpg",        cat: "cleaningessentials",       subcat: "Detergent",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 240, count: 0, unit: "900gm" } } },
+                          { id: 6026, name: "Ezee Godrej Liquid Detergent",            image: "ezee.jpg",        cat: "cleaningessentials",       subcat: "Detergent",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 225, count: 0, unit: "900gm" } } },
                           
 
 /*Toilet & Bathroom*/     { id: 6004, name: "Harpic Advanced Disinfectant Toilet Cleaner",                 image: "clharpic.jpg",          cat: "cleaningessentials",       subcat: "Toilet & Bathroom",         selectedVariant: "Qty",          variants: { "Qty":      { price: 110, count: 0, unit: "500ml" } } },
@@ -572,7 +647,7 @@ startAutoPlay();
 /*Room Freshners*/        { id: 6006, name: "Odonil Lavender Mist Room Freshener (Lavender)",               image: "clodonill.jpg",         cat: "cleaningessentials",       subcat: "Room Freshners",            selectedVariant: "Qty",          variants: { "Qty":      { price: 170, count: 0, unit: "220ml" } } },
         
 /*Surface Cleaners*/      { id: 6007, name: "Colin Glass Cleaner ",                                         image: "clcolin.jpg",           cat: "cleaningessentials",       subcat: "Surface Cleaners",          selectedVariant: "Qty",          variants: { "Qty":      { price: 120, count: 0, unit: "500ml" } } },
-                          { id: 6008, name: "Lizol Disinfectant Surface and Floor Cleaner ",                image: "cllizol.jpg",           cat: "cleaningessentials",       subcat: "Surface Cleaners",          selectedVariant: "S",           variants: { "S":        { price: 165, count: 0, unit: "750ml" }, "L": { price: 260, count: 0, unit: "1L" } } },
+                          { id: 6008, name: "Lizol Disinfectant Surface and Floor Cleaner ",                image: "cllizol.jpg",           cat: "cleaningessentials",       subcat: "Surface Cleaners",          selectedVariant: "Qty",          variants: { "Qty":      { price: 260, count: 0, unit: "1L" } } },
                           { id: 6019, name: "Nip Dishwash",                image: "dishwash.jpg",           cat: "cleaningessentials",       subcat: "Dish Clean",          selectedVariant: "Qty",          variants: { "Qty":      { price: 140, count: 0, unit: "500ml" } } },
                           { id: 6025, name: "Scotch Brite Dish Scrub",                image: "sotchb.jpg",           cat: "cleaningessentials",       subcat: "Dish Clean",          selectedVariant: "Qty",          variants: { "Qty":      { price: 40, count: 0, unit: "1pc" } } },
                           { id: 6009, name: "Feather's Premium Paper Napkin(ply 2) ",                       image: "clfeathern.jpg",        cat: "cleaningessentials",       subcat: "Surface Cleaners",          selectedVariant: "Qty",          variants: { "Qty":      { price: 90, count: 0, unit: "105gm" } } },
@@ -616,7 +691,7 @@ startAutoPlay();
                           
 /*Femal Wellness*/        { id: 7011, name: "Prega News Pregnancy Test Kit,",                               image: "chprega.jpg",           cat: "fw",                       subcat: "Female Wellness",           selectedVariant: "Qty",          variants: { "Qty":      { price: 60, count: 0, unit: "1pc" } } },
                           { id: 7012, name: "Unwanted-Mankind",                                             image: "chunwanted.jpg",        cat: "fw",                       subcat: "Female Wellness",           selectedVariant: "Qty",          variants: { "Qty":      { price: 80, count: 0, unit: "60" } } },
-                          { id: 7013, name: "VWash Plus Expert Hygiene Intimate Wash",                      image: "chvw.jpg",              cat: "fw",                       subcat: "Female Wellness",           selectedVariant: "Qty",          variants: { "Qty":      { price: 215, count: 0, unit: "100ml" } } },
+                          { id: 7013, name: "VWash Plus Expert Hygiene Intimate Wash",                      image: "chvw.jpg",              cat: "fw",                       subcat: "Female Wellness",           selectedVariant: "Qty",          variants: { "Qty":      { price: 200, count: 0, unit: "100ml" } } },
                           { id: 7014, name: "Whisper Choice Ultra Sanitary Pads (XL: 6pc)",                 image: "chwcu.jpg",             cat: "fw",                       subcat: "Female Wellness",           selectedVariant: "Qty",          variants: { "Qty":      { price: 50, count: 0, unit: "1pk." } } },
                           { id: 7015, name: "Whisper Ultra Soft Air Fresh Pores (XL+: 6pc)",                image: "chsls.jpg",             cat: "fw",                       subcat: "Female Wellness",           selectedVariant: "Qty",          variants: { "Qty":      { price: 95, count: 0, unit: "1pk." } } },
                           { id: 7016, name: "Whisper Bindazzz Nights Sanitary Pads(XXL: 7pc)",              image: "chbn.jpg",              cat: "fw",                       subcat: "Female Wellness",           selectedVariant: "Qty",          variants: { "Qty":      { price: 115, count: 0, unit: "1pk." } } },
@@ -689,7 +764,7 @@ startAutoPlay();
                         { id: 8050, name: "Tata Tea Gold",                                                 image: "tatatea.jpg",           cat: "dbm",                      subcat: "Honey",                     selectedVariant: "Qty",          variants: { "Qty":     { price: 180, count: 0, unit: "250g" } } },
                         { id: 8053, name: "Nescafe Classic Coffee", image: "ncc.jpg", cat: "dbm", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 235, count: 0, unit: "45gm" } } },
                         { id: 8054, name: "Cadbury Hot Chocolate powder mix", image: "chcpm.jpg", cat: "dbm", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 289, count: 0, unit: "200g" } } },
-                        { id: 8055, name: "Sweet Bun Pack 3pc", image: "eb.jpg", cat: "dbm", subcat: "Bread", selectedVariant: "Qty", variants: { "Qty": {price: 18, count: 0, unit: "1pkt" } } },
+                        { id: 8055, name: "Sweet Bun Pack 3pc", image: "eb.jpg", cat: "dbm", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 18, count: 0, unit: "1pkt" } } },
 
                                    
 /*Noodles*/                { id: 9001, name: "Maggie",                                                      image: "ifmaggie.jpg",           cat: "instant",                  subcat: "Noodles",                   selectedVariant: "Qty",          variants: { "Qty":     { price: 10, count: 0, unit: "52g" } } },
@@ -740,7 +815,7 @@ startAutoPlay();
                            { id: 50121, name: "Makhana / Lotus Seed Popcorn <s style='text-decoration: line-through;'>MRP: Rs 350</s>",                              image: "makhana.jpg",              cat: "dfruits",                  subcat: "All",                       selectedVariant: "Qty",          variants: { "Qty":     { price: 300, count: 0, unit: "250g" } } },
 
                            { id: 50122, name: "Kisaan Tomato Ketchup",                              image: "tomatoketchup.jpg",              cat: "sak",                  subcat: "All",                       selectedVariant: "Qty",          variants: { "Qty":     { price: 99, count: 0, unit: "825g" } } },
-                           { id: 50123, name: "Kisaan Mixed Fruit Jam",                              image: "mixedfj.jpg",              cat: "sak",                  subcat: "All",                       selectedVariant: "Qty",          variants: { "Qty":     { price: 210, count: 0, unit: "500g" } } },
+                           { id: 50123, name: "Kisaan Mixed Fruit Jam",                              image: "mixedfj.jpg",              cat: "sak",                  subcat: "All",                       selectedVariant: "Qty",          variants: { "Qty":     { price: 199, count: 0, unit: "500g" } } },
                            { id: 50124, name: "Sandwich Spread Carrot n Cucumber",                              image: "sandwichss.jpg",              cat: "sak",                  subcat: "All",                       selectedVariant: "Qty",          variants: { "Qty":     { price: 105, count: 0, unit: "250g" } } },
                            { id: 50125, name: "Veg Eggless Mayonnaise",                              image: "mayo.jpg",              cat: "sak",                  subcat: "All",                       selectedVariant: "Qty",          variants: { "Qty":     { price: 95, count: 0, unit: "250g" } } },
 
@@ -916,7 +991,7 @@ startAutoPlay();
 
                             
                             { id: 1301,   name: "Beans",                                      image: "vfbeans.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 80, count: 0, unit: "1kg" } } },             
-                            { id: 1302,   name: "Lady Finger",                                      image: "vflf.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 160, count: 0, unit: "1kg" } } },             
+                            { id: 1302,   name: "Lady Finger",                                      image: "vflf.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 100, count: 0, unit: "1kg" } } },             
                             { id: 1303,   name: "Bitter Gourd",                                      image: "vfbitterg.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 80, count: 0, unit: "1kg" } } },             
                             { id: 1304,   name: "Bottle Gourd",                                      image: "vfbgourd.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 60, count: 0, unit: "1kg" } } },             
                             { id: 1305,   name: "Brinjal",                                      image: "vfbrinjal.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 60, count: 0, unit: "1kg" } } },             
@@ -926,7 +1001,7 @@ startAutoPlay();
                             { id: 1309,   name: "Carrot",                                      image: "vfcarrot.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 70, count: 0, unit: "1kg" } } },             
                             { id: 1310,   name: "Dhaniya Bunch",                                      image: "vfdhaniya.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 60, count: 0, unit: "1b" } } },             
                             { id: 1311,   name: "Ginger",                                      image: "vfginger.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":        { price: 90, count: 0, unit: "250g" }, "Qty.": { price: 180, count: 0, unit: "500g" } } },
-                            { id: 1312,   name: "Gobi",                                      image: "vfgobi.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 80, count: 0, unit: "1kg" } } },                  
+                            { id: 1312,   name: "Gobi",                                      image: "vfgobi.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 100, count: 0, unit: "1kg" } } },                  
                             { id: 1314,   name: "Cucumber",                                      image: "vfcucumber.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 70, count: 0, unit: "1kg" } } },             
                           /*{ id: 1315,   name: "Methi Bunch",                                      image: "vfmethi.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 30, count: 0, unit: "1b" } } },             */
                             { id: 1316,   name: "Mushroom",                                      image: "vfmushroom.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 30, count: 0, unit: "1pkt" } } },             
@@ -948,7 +1023,6 @@ startAutoPlay();
                             { id: 1334,   name: "Lemons",                                      image: "vflemon.jpg",            cat: "fresh",                     subcat: "Veggies",   selectedVariant: "Qty",           variants: { "Qty":      { price: 50, count: 0, unit: "5pc" } } },             
                             
                             { id: 1339,   name: "Corn cob / Bhutta",                                      image: "bhutta.jpg",            cat: "fresh",                     subcat: "All",   selectedVariant: "Qty",           variants: { "Qty":      { price: 70, count: 0, unit: "1pc" } } },             
-                            { id: 1340, name: "Strawberry Approx 200gm box", image: "saab.jpg", cat: "fresh", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 199, count: 0, unit: "1box" } } },
                           
                             { id: 1326,   name: "Apple",                                      image: "vfapple.jpg",            cat: "fresh",                     subcat: "Fruits",   selectedVariant: "Qty",           variants: { "Qty":      { price: 130, count: 0, unit: "500g" }, "Qty.":        { price: 250, count: 0, unit: "1kg" } } },             
                             { id: 1327,   name: "Banana",                                      image: "vfbanana.jpg",            cat: "fresh",                     subcat: "Fruits",   selectedVariant: "Qty",           variants: { "Qty":      { price: 40, count: 0, unit: "6pc" }, "Qty.":        { price: 80, count: 0, unit: "1dzn" } } },             
@@ -1043,11 +1117,11 @@ startAutoPlay();
 
                             
 
-                            { id: 30001,   name: "Tambola 48 Reusable punch cards",                                       image: "gngt.jpg",            cat: "other",                     subcat: "Games",     selectedVariant: "Qty",           variants: { "Qty":      { price: 440, count: 0, unit: "1" } } },                                                                                                                                                                                                                                                 
+                            { id: 30001,   name: "Tambola 48 Reusable punch cards",                                       image: "gngt.jpg",            cat: "other",                     subcat: "other",     selectedVariant: "Qty",           variants: { "Qty":      { price: 440, count: 0, unit: "1" } } },                                                                                                                                                                                                                                                 
                             
                             
 
-                            { id: 6003, name: "Comfort After Wash Fabric Conditioner -Morning Fresh<s style='text-decoration: line-through;'>MRP: Rs 245</s>",         image: "clcomfortmf.jpg",       cat: "cleaningessentials",       subcat: "Detergent",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 229, count: 0, unit: "860ml" } } },
+                            { id: 6003, name: "Comfort After Wash Fabric Conditioner -Morning Fresh <s style='text-decoration: line-through;'>MRP: Rs 245</s>",         image: "clcomfortmf.jpg",       cat: "cleaningessentials",       subcat: "Detergent",                  selectedVariant: "Qty",         variants: { "Qty":      { price: 229, count: 0, unit: "860ml" } } },
                             { id: 30002,   name: "Hand Gripper Unisex Adjustable <s style='text-decoration: line-through;'>MRP: Rs 599</s>",                                       image: "gym.jpg",            cat: "other",                     subcat: "Games",     selectedVariant: "Qty",           variants: { "Qty":      { price: 250, count: 0, unit: "1" } } },                                                                                                                                                                                                                                                 
                             
                             
@@ -1058,7 +1132,6 @@ startAutoPlay();
                             { id: 40010, name: "Local Ankle Socks - Grey",                image: "socksg.jpg",           cat: "other",       subcat: "Socks",          selectedVariant: "Qty",          variants: { "Qty":      { price: 49, count: 0, unit: "1" } } },
                             { id: 40011, name: "Local Ankle Socks - Blue",                image: "socksb.jpg",           cat: "other",       subcat: "Socks",          selectedVariant: "Qty",          variants: { "Qty":      { price: 49, count: 0, unit: "1" } } },
                             { id: 40012, name: "Local Ankle Socks - White",                image: "socksw.jpg",           cat: "other",       subcat: "Socks",          selectedVariant: "Qty",          variants: { "Qty":      { price: 49, count: 0, unit: "1" } } },
-                            { id: 40013, name: "Whiskas 1+ years with tuna in jelly", image: "wywtij.jpg", cat: "other", subcat: "All", selectedVariant: "Qty", variants: { "Qty": {price: 50, count: 0, unit: "80g" } } },
 
                             { id: 50001, name: "1984 George Orwell",                image: "shbmgo.jpg",           cat: "shbs",       subcat: "All",          selectedVariant: "Qty",          variants: { "Qty":      { price: 49, count: 0, unit: "1" } } },
                             { id: 50002, name: "The Alchemist Paulo Coelho",                image: "shbmpc.jpg",           cat: "shbs",       subcat: "All",          selectedVariant: "Qty",          variants: { "Qty":      { price: 49, count: 0, unit: "1" } } },
@@ -1577,13 +1650,19 @@ if (sliderTitle) {
         else if (itmCheckbox.checked) {
             kmCharges = 50;
         }
+        else if (srCheckbox.checked) {
+            kmCharges = 150;
+        }
+        else if (ltCheckbox.checked) {
+            kmCharges = 80;
+        }
         else if (firstLocationWord === "kharkuli" || firstLocationWord === "bhatta" || firstLocationWord === "Semwala") {
             kmCharges = 80;
         } else {
             if (currentDistance <= 1) kmCharges = 30;
             else if (currentDistance <= 2) kmCharges = 50; 
-            else if (currentDistance <= 3) kmCharges = 150;
-            else if (currentDistance <= 4) kmCharges = 250;
+            else if (currentDistance <= 3) kmCharges = 80;
+            else if (currentDistance <= 4) kmCharges = 150;
             else if (currentDistance <= 5) kmCharges = 200;
             else kmCharges = 500; 
         }
@@ -2061,9 +2140,7 @@ whatsappBtn.addEventListener('click', () => {
     let itemsForSheet = ""; 
 
     const categoryNames = {
-      "wise": "Winter Season",
-      "mah": "Make At Home",  
-      "diwali": "Diwali Special",
+        "diwali": "Diwali Special",
         "gng": "Games and Gym",
         "dp": "Discounted Items",
         "bakery": "Cake Shop",
