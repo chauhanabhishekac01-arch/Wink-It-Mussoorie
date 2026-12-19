@@ -71,6 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const serviceDots = document.querySelectorAll('.dota');
     const woodstockCheckbox = document.getElementById('woodstock-student');
     const itmCheckbox = document.getElementById('itm-student');
+    const srCheckbox = document.getElementById('sr-student');
+    const ltCheckbox = document.getElementById('lt-student');
     const locationBtn = document.getElementById('location-btn');
     // --- WINK IT CONFIGUadc ---
     // These coordinates are set to the heart of Mussoorie (approx Kulri/Mall Rd area)
@@ -149,6 +151,8 @@ woodstockCheckbox.addEventListener('change', () => {
     if (woodstockCheckbox.checked) {
         // Uncheck the other checkbox
         itmCheckbox.checked = false;
+        srCheckbox.checked = false;
+        ltCheckbox.checked = false;
 
         // Disable and style the button
         locationBtn.disabled = true;
@@ -176,6 +180,8 @@ itmCheckbox.addEventListener('change', () => {
     if (itmCheckbox.checked) {
         // Uncheck the other checkbox
         woodstockCheckbox.checked = false;
+        srCheckbox.checked = false;
+        ltCheckbox.checked = false;
 
         // Disable and style the button
         locationBtn.disabled = true;
@@ -197,6 +203,65 @@ itmCheckbox.addEventListener('change', () => {
     updateSidebar();
 });
 
+srCheckbox.addEventListener('change', () => {
+    const display = document.getElementById('location-display');
+    
+    if (srCheckbox.checked) {
+        // Uncheck the other checkbox
+        woodstockCheckbox.checked = false;
+        itmCheckbox.checked = false;
+        ltCheckbox.checked = false;
+
+
+        // Disable and style the button
+        locationBtn.disabled = true;
+        locationBtn.classList.add('disabled-grey'); 
+        
+        locationTagged = true;
+        firstLocationWord = "sr";
+        custAddressInput.value = "Sterling Holidays, Mussoorie, 248179";
+        display.innerText = "✅ Sterling Resort Applied";
+    } else {
+        // Re-enable the button
+        locationBtn.disabled = false;
+        locationBtn.classList.remove('disabled-grey');
+        
+        locationTagged = false;
+        custAddressInput.value = "";
+        display.innerText = "";
+    }
+    updateSidebar();
+});
+
+ltCheckbox.addEventListener('change', () => {
+    const display = document.getElementById('location-display');
+    
+    if (srCheckbox.checked) {
+        // Uncheck the other checkbox
+        woodstockCheckbox.checked = false;
+        itmCheckbox.checked = false;
+        srCheckbox.checked = false;
+
+
+        // Disable and style the button
+        locationBtn.disabled = true;
+        locationBtn.classList.add('disabled-grey'); 
+        
+        locationTagged = true;
+        firstLocationWord = "sr";
+        custAddressInput.value = "Lemon Tree Resort, Mussoorie, 248179";
+        display.innerText = "✅ Lemon Tree Applied";
+    } else {
+        // Re-enable the button
+        locationBtn.disabled = false;
+        locationBtn.classList.remove('disabled-grey');
+        
+        locationTagged = false;
+        custAddressInput.value = "";
+        display.innerText = "";
+    }
+    updateSidebar();
+});
 // If the user swipes/drags, stop auto-scroll
 slider.addEventListener('touchstart', stopAutoPlay);
 slider.addEventListener('mousedown', stopAutoPlay);
@@ -1576,6 +1641,12 @@ if (sliderTitle) {
         }
         else if (itmCheckbox.checked) {
             kmCharges = 50;
+        }
+        else if (srCheckbox.checked) {
+            kmCharges = 150;
+        }
+        else if (ltCheckbox.checked) {
+            kmCharges = 80;
         }
         else if (firstLocationWord === "kharkuli" || firstLocationWord === "bhatta" || firstLocationWord === "Semwala") {
             kmCharges = 80;
