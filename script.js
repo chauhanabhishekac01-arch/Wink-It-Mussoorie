@@ -334,7 +334,7 @@ startAutoPlay();
 
     const products = [
 
-                        /*{ id: 70001,   name: "Bikano Rosagolla",                                                image: "dir.jpg",            cat: "diwali",               subcat: "Sweets",                   selectedVariant: "L",          variants: { "L":        { price: 240, count: 0, unit: "1bx" } } },
+                            /*{ id: 70001,   name: "Bikano Rosagolla",                                                image: "dir.jpg",            cat: "diwali",               subcat: "Sweets",                   selectedVariant: "L",          variants: { "L":        { price: 240, count: 0, unit: "1bx" } } },
                         { id: 70002,   name: "Bikano Gulab Jamun",                                                image: "digj.jpg",            cat: "diwali",               subcat: "Sweets",                   selectedVariant: "L",          variants: { "L":        { price: 240, count: 0, unit: "1bx" } } },
                         { id: 70003,   name: "Bikano Besan Ladu",                                                image: "dibl.jpg",            cat: "diwali",               subcat: "Sweets",                   selectedVariant: "L",          variants: { "L":        { price: 400, count: 0, unit: "280" } } },
                         { id: 70004,   name: "Bikano Dry Petha",                                                image: "didp.jpg",            cat: "diwali",               subcat: "Sweets",                   selectedVariant: "L",          variants: { "L":        { price: 120, count: 0, unit: "400g" } } },
@@ -1140,6 +1140,52 @@ startAutoPlay();
     ];
 
     let recentAdditions = [];
+
+    const CART_STORAGE_KEY = 'winkit_cart_v1';
+
+function saveCartToMemory() {
+    const savedItems = {};
+
+    products.forEach(p => {
+        Object.keys(p.variants).forEach(vName => {
+            const count = p.variants[vName].count;
+            if (count > 0) {
+                savedItems[`${p.id}::${vName}`] = count;
+            }
+        });
+    });
+
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify({
+        items: savedItems,
+        recent: recentAdditions.slice(0, 5)
+    }));
+}
+
+function loadCartFromMemory() {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return;
+
+    try {
+        const data = JSON.parse(raw);
+
+        if (data.items) {
+            Object.entries(data.items).forEach(([key, count]) => {
+                const [prodId, vName] = key.split('::');
+                const p = products.find(prod => prod.id == prodId);
+                if (p && p.variants[vName] && count > 0) {
+                    p.variants[vName].count = count;
+                }
+            });
+        }
+
+        if (Array.isArray(data.recent)) {
+            recentAdditions = data.recent.slice(0, 5);
+        }
+    } catch (e) {
+        console.warn('Could not load saved cart:', e);
+    }
+}
+
     let activeCategory = "";
     let userCoords = null;
     const duadc = 1000;
@@ -1740,6 +1786,8 @@ if (sliderTitle) {
     } else { 
         cartPopup.classList.add('hidden'); 
     }
+
+    saveCartToMemory();
 }
 
     function openAndHighlight(productId, catId) {
@@ -2433,6 +2481,10 @@ reviewContainer.addEventListener('mousedown', () => {
     // Sort and Render
     products.sort((a, b) => a.name.localeCompare(b.name));
     renderCollections(); // This is the crucial call!
+
+    loadCartFromMemory();
+    updateSidebar();
+    if (activeCategory) renderProducts(activeCategory);
 
     // Corrected theme logic
     if (currentTheme === 'dark' && checkbox) {
